@@ -184,6 +184,8 @@ El proyecto se divide en tres fases principales:
 | [Diseño y arquitectura](docs/design.md) | Arquitectura, componentes, navegación y flujo de datos de la aplicación. |
 | [Diseño del modelo de datos](docs/modelo-datos.md) | Diseño del modelo entidad-relación y modelo relacional. | 
 | [Contratos de la API REST](docs/contratos-api.md) | Endpoints, métodos HTTP, estructuras de datos, validaciones y permisos. |
+| [Componentes reutilizables](docs/components.md) | Componentes comunes y props tipadas. |
+| [Navegación y rutas](docs/routing.md) | Configuración de React Router y layouts. |
 
 ---
 
