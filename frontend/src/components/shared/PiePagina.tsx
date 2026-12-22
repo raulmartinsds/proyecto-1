@@ -1,7 +1,8 @@
 function PiePagina(){
     return (
-        <footer className="border-t border-gray-200 px-4 py-4 text-center">
-            <p>Aqui estamos</p>
+        <footer className="bg-superficie border-t border-borde px-4 py-6 text-center">
+            <p className="font-semibold">El Rincón de José y Paula</p>
+            <p className="mt-2 text-sm">Cocina casera y trato familiar.</p>
         </footer>
     )
 }
