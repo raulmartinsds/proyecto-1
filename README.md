@@ -181,6 +181,7 @@ El proyecto se divide en tres fases principales:
 | [Definición de la idea](docs/idea.md) | Objetivos, necesidades y alcance del proyecto. |
 | [Gestión del proyecto](docs/project-management.md) | Organización del tablero Kanban, planificación y flujo de trabajo. |
 | [Análisis de necesidades](docs/necesidades-restaurante.md) | Requisitos funcionales y necesidades reales del restaurante. |
+| [Diseño y arquitectura](docs/design.md) | Arquitectura, componentes, navegación y flujo de datos de la aplicación. |
 
 ---
 
