@@ -180,6 +180,7 @@ El proyecto se divide en tres fases principales:
 | [Metodologías ágiles](docs/agile.md) | Investigación sobre Agile, Scrum y Kanban. |
 | [Definición de la idea](docs/idea.md) | Objetivos, necesidades y alcance del proyecto. |
 | [Gestión del proyecto](docs/project-management.md) | Organización del tablero Kanban, planificación y flujo de trabajo. |
+| [Análisis de necesidades](docs/necesidades-restaurante.md) | Requisitos funcionales y necesidades reales del restaurante. |
 
 ---
 
