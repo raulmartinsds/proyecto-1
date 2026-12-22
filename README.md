@@ -182,6 +182,7 @@ El proyecto se divide en tres fases principales:
 | [Gestión del proyecto](docs/project-management.md) | Organización del tablero Kanban, planificación y flujo de trabajo. |
 | [Análisis de necesidades](docs/necesidades-restaurante.md) | Requisitos funcionales y necesidades reales del restaurante. |
 | [Diseño y arquitectura](docs/design.md) | Arquitectura, componentes, navegación y flujo de datos de la aplicación. |
+- [Diseño del modelo de datos](docs/modelo-datos.md)
 
 ---
 
@@ -190,5 +191,3 @@ El proyecto se divide en tres fases principales:
 Pendiente de implementación.
 
 ---
-
-*Desarrollado durante las prácticas en [Corner Estudios](https://www.corner-estudios.com) — Raúl Martins — 2026*
