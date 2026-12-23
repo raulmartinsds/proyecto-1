@@ -4,7 +4,7 @@ import { traducirAlergenosMock } from "./carta"
 
 export const menuDiarioMock: MenuDiario = {
     id:"1",
-    fecha:"2026-12-23",
+    fecha:"2026-12-22",
     precio:16.90,
     publicado: true,
     platos:[
