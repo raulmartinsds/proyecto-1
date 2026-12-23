@@ -6,6 +6,22 @@ export const traducciones = {
         menuDiario: "Menú del día",
         contacto: "Contáctanos",
 
+        ubicacionRestaurante: "Argüelles · Madrid",
+        subtituloInicio: "Cocina casera, platos tradicionales y trato familiar.",
+
+        imagenPortada: "Carne a la plancha con patatas fritas y pimientos",
+        imagenInterior: "Interior de El Rincón de José y Paula",
+        imagenFachada: "Fachada de El Rincón de José y Paula",
+
+        nuestrasEspecialidades: "Nuestras especialidades",
+        especialidadBocadillos: "Bocadillos XXL",
+        especialidadRaciones: "Raciones para compartir",
+        especialidadCombinados: "Platos combinados",
+        especialidadPostres: "Postres caseros",
+
+        visitanosInicio: "Te esperamos",
+        sinResultados: "No se han encontrado productos.",
+
         // Página de inicio
         eslogan: "Cocina casera, platos tradicionales y trato familiar.",
         verCarta: "Ver carta",
@@ -55,6 +71,22 @@ export const traducciones = {
         carta: "Menu",
         menuDiario: "Daily menu",
         contacto: "Contact us",
+
+        ubicacionRestaurante: "Argüelles · Madrid",
+        subtituloInicio: "Homemade food, traditional dishes and a warm family welcome.",
+
+        imagenPortada: "Grilled steak with chips and green peppers",
+        imagenInterior: "Inside El Rincón de José y Paula",
+        imagenFachada: "Exterior of El Rincón de José y Paula",
+
+        nuestrasEspecialidades: "Our specialities",
+        especialidadBocadillos: "XXL sandwiches",
+        especialidadRaciones: "Sharing plates",
+        especialidadCombinados: "Combination plates",
+        especialidadPostres: "Homemade desserts",
+
+        visitanosInicio: "Come and visit us",
+        sinResultados: "No products found.",
 
         // Home page
         eslogan: "Homemade food, traditional dishes and a warm welcome.",
