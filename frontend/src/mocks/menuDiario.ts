@@ -1,4 +1,6 @@
 import type { MenuDiario } from "../types/menuDiario"
+import type { Idioma } from "../types/idiomas"
+import { traducirAlergenosMock } from "./carta"
 
 export const menuDiarioMock: MenuDiario = {
     id:"1",
@@ -56,4 +58,36 @@ export const menuDiarioMock: MenuDiario = {
         disponible:true,
         alergenos:[]},
     ]
+}
+
+const traduccionesPlatosEn = [
+    { platoId: "2", nombre: "Lentil stew" },
+    { platoId: "3", nombre: "Mixed salad" },
+    { platoId: "4", nombre: "Spanish stew soup" },
+    { platoId: "5", nombre: "Roast chicken" },
+    { platoId: "6", nombre: "Grilled hake" },
+    { platoId: "7", nombre: "Beef steak" },
+    { platoId: "8", nombre: "Homemade caramel custard" },
+    { platoId: "9", nombre: "Rice pudding" }
+]
+
+export function obtenerMenuDiarioMock(idioma: Idioma): MenuDiario {
+    if (idioma === "es") {
+        return menuDiarioMock
+    }
+
+    return {
+        ...menuDiarioMock,
+        platos: menuDiarioMock.platos.map(plato => {
+            const traduccion = traduccionesPlatosEn.find(
+                traduccion => traduccion.platoId === plato.id
+            )
+
+            return {
+                ...plato,
+                nombre: traduccion?.nombre ?? plato.nombre,
+                alergenos: traducirAlergenosMock(plato.alergenos, idioma)
+            }
+        })
+    }
 }

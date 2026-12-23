@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useIdioma } from "../../hooks/useIdioma"
 
 function SelectorIdioma() {
-    const [idioma, setIdioma] = useState('es')
+    const {idioma, cambiarIdioma} = useIdioma()
 
     return (
         <div className="flex items-center gap-2 text-sm">
             <button
                 type="button"
-                onClick={() => setIdioma('es')}
+                onClick={() => cambiarIdioma('es')}
                 aria-pressed={idioma === 'es'}
                 className={idioma === 'es' ? 'text-secundario font-semibold' : 'text-white'}
             >
@@ -18,7 +18,7 @@ function SelectorIdioma() {
 
             <button
                 type="button"
-                onClick={() => setIdioma('en')}
+                onClick={() => cambiarIdioma('en')}
                 aria-pressed={idioma === 'en'}
                 className={idioma === 'en' ? 'text-secundario font-semibold' : 'text-white'}
             >

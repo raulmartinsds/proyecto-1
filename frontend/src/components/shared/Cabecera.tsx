@@ -1,8 +1,11 @@
 import { NavLink } from 'react-router-dom'
+import { useIdioma } from '../../hooks/useIdioma'
 
 import SelectorIdioma from './SelectorIdioma'
 
 function Cabecera(){
+    const {textos}= useIdioma()
+
     function clasesEnlace({ isActive }: { isActive: boolean }) {
         return isActive
             ? 'text-secundario font-semibold'
@@ -19,10 +22,10 @@ function Cabecera(){
                 </div>
 
                 <nav className="flex flex-wrap justify-center gap-4 border-t border-white/20 px-4 py-4 md:gap-10">
-                    <NavLink to="/" className={clasesEnlace}>Inicio</NavLink>
-                    <NavLink to="/carta" className={clasesEnlace}>Carta</NavLink>
-                    <NavLink to="/menu-del-dia" className={clasesEnlace}>Menú del día</NavLink>
-                    <NavLink to="/contacto" className={clasesEnlace}>Contáctanos</NavLink>
+                    <NavLink to="/" className={clasesEnlace}>{textos.inicio}</NavLink>
+                    <NavLink to="/carta" className={clasesEnlace}>{textos.carta}</NavLink>
+                    <NavLink to="/menu-del-dia" className={clasesEnlace}>{textos.menuDiario}</NavLink>
+                    <NavLink to="/contacto" className={clasesEnlace}>{textos.contacto}</NavLink>
                 </nav>
             
         </header>

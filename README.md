@@ -186,6 +186,7 @@ El proyecto se divide en tres fases principales:
 | [Contratos de la API REST](docs/contratos-api.md) | Endpoints, métodos HTTP, estructuras de datos, validaciones y permisos. |
 | [Componentes reutilizables](docs/components.md) | Componentes comunes y props tipadas. |
 | [Navegación y rutas](docs/routing.md) | Configuración de React Router y layouts. |
+| [Context API](docs/context.md) | Gestión del estado global e internacionalización. |
 
 ---
 

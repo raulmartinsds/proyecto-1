@@ -1,10 +1,13 @@
 import type { Producto } from "../../types/carta"
+import { useIdioma } from "../../hooks/useIdioma"
 
 interface PropsProductoCarta {
     producto: Producto
 }
 
 function ProductoCarta({ producto }: PropsProductoCarta) {
+    const {textos}=useIdioma()
+
     return (
         <div className="border-b border-borde py-4">
             <h3 className="text-lg font-semibold">{producto.nombre}</h3>
@@ -23,7 +26,7 @@ function ProductoCarta({ producto }: PropsProductoCarta) {
             {producto.alergenos.length > 0 && (
                 <div className="mt-2">
                     <p className="text-xs">
-                        Alergenos: {producto.alergenos.map((alergeno) => alergeno.nombre).join(", ")}
+                        {textos.alergenos}: {producto.alergenos.map((alergeno) => alergeno.nombre).join(", ")}
                     </p>
                 </div>
             )}
