@@ -1,4 +1,5 @@
-import type { PlatoMenu } from "../../types/menuDiario";
+import type { PlatoMenu } from "../../types/menuDiario"
+import { useIdioma } from "../../hooks/useIdioma"
 
 export interface PropsSeccionMenu{
     titulo:string
@@ -6,6 +7,8 @@ export interface PropsSeccionMenu{
 }
 
 function SeccionMenu({titulo,platos}:PropsSeccionMenu){
+    const {textos}=useIdioma()
+
     return (
         <section className="space-y-5">
             <h2 className="border-b border-primario pb-3 text-2xl font-semibold text-primario">{titulo}</h2>
@@ -18,7 +21,7 @@ function SeccionMenu({titulo,platos}:PropsSeccionMenu){
                         
                         {plato.alergenos.length > 0 && (
                             <p className="mt-1 text-xs text-texto">
-                                Alérgenos: {plato.alergenos.map(alergeno => alergeno.nombre).join(", ")}
+                                {textos.alergenos}: {plato.alergenos.map(alergeno => alergeno.nombre).join(", ")}
                             </p>
                         )}
                     </li>

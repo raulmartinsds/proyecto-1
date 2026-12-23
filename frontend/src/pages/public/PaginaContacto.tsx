@@ -1,10 +1,14 @@
+import { useIdioma } from "../../hooks/useIdioma"
+
 function PaginaContacto() {
+    const {textos}=useIdioma()
+
     return (
         <div className="mx-auto w-full max-w-5xl space-y-12 py-8 md:space-y-16 md:px-4 md:py-14">
 
             <header className="space-y-3 text-center">
                 <h1 className="text-3xl font-semibold text-primario md:text-4xl">
-                    Visítanos
+                    {textos.visitanos}
                 </h1>
                 <p>El Rincón de José y Paula</p>
             </header>
@@ -13,23 +17,23 @@ function PaginaContacto() {
 
                 <div className="space-y-4">
                     <h2 className="text-2xl font-semibold text-primario">
-                        Dirección
+                        {textos.direccion}
                     </h2>
                     <p>Calle Martín de los Heros, 40</p>
-                    <p>Madrid, España</p>
+                    <p>{textos.pais}</p>
                 </div>
 
                 <div className="space-y-4">
                     <h2 className="text-2xl font-semibold text-primario">
-                        Horario
+                        {textos.horario}
                     </h2>
-                    <p>Lunes a sábado: 07:30 – 00:00</p>
-                    <p>Domingos: cerrado</p>
+                    <p>{textos.horarioApertura}</p>
+                    <p>{textos.domingoCerrado}</p>
                 </div>
 
                 <div className="space-y-4">
                     <h2 className="text-2xl font-semibold text-primario">
-                        Teléfono
+                        {textos.telefono}
                     </h2>
                     <a
                         href="tel:+34911276430"
@@ -58,12 +62,12 @@ function PaginaContacto() {
             <section className="w-full space-y-6 border-t border-borde pt-8">
 
                 <h2 className="text-center text-2xl font-semibold text-primario">
-                    Cómo llegar
+                    {textos.comoLlegar}
                 </h2>
 
                 <div className="relative h-[300px] w-full md:h-[450px]">
                     <iframe
-                        title="Ubicación de El Rincón de José y Paula"
+                        title={textos.tituloMapa}
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.203644577949!2d-3.7178439232092444!3d40.42648937143791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42286f22001ee5%3A0xdbab0bd4e43364da!2sBar%20restaurante%20El%20Rinc%C3%B3n%20de%20Jos%C3%A9%20y%20Paula!5e0!3m2!1ses!2ses!4v1798016631488!5m2!1ses!2ses"
                         className="absolute inset-0 h-full w-full border-0"
                         allowFullScreen
@@ -79,7 +83,7 @@ function PaginaContacto() {
                         rel="noopener noreferrer"
                         className="font-semibold text-primario hover:underline"
                     >
-                        Abrir en Google Maps
+                        {textos.abrirMapa}
                     </a>
                 </div>
 
