@@ -376,7 +376,7 @@ export const productosMock: Producto[] = [
 
 // ==================== TRADUCCIONES DE CATEGORÍAS ====================
 
-const traduccionesCategoriasEn = [
+export const traduccionesCategoriasEn = [
     { categoriaId: "1", nombre: "Sharing plates" },
     { categoriaId: "2", nombre: "Baguette sandwiches" },
     { categoriaId: "3", nombre: "White wines" },
