@@ -1,90 +1,136 @@
 import { useIdioma } from "../../hooks/useIdioma"
+import fotoFachada from "../../assets/fotos/fachada.jpg"
 
 function PaginaContacto() {
-    const {textos}=useIdioma()
+    const { textos } = useIdioma()
 
     return (
-        <div className="mx-auto w-full max-w-5xl space-y-12 py-8 md:space-y-16 md:px-4 md:py-14">
+        <div className="mx-auto w-full max-w-6xl space-y-14 px-4 py-8 md:space-y-20 md:py-14">
 
-            <header className="space-y-3 text-center">
-                <h1 className="text-3xl font-semibold text-primario md:text-4xl">
+            <header className="space-y-5 text-center">
+
+                <h1 className="font-titulos text-4xl font-medium text-primario md:text-5xl">
                     {textos.visitanos}
                 </h1>
-                <p>El Rincón de José y Paula</p>
+
+                <div className="mx-auto h-0.5 w-12 bg-acento" />
+
+                <p className="text-lg text-texto/70">
+                    El Rincón de José y Paula
+                </p>
+
             </header>
 
-            <section className="grid gap-x-16 gap-y-12 text-center sm:grid-cols-2 md:gap-y-16">
+            <section className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
 
-                <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold text-primario">
-                        {textos.direccion}
-                    </h2>
-                    <p>Calle Martín de los Heros, 40</p>
-                    <p>{textos.pais}</p>
+                <div className="space-y-10 text-center md:text-left">
+
+                    <div className="space-y-3">
+
+                        <h2 className="font-titulos text-2xl font-medium text-primario">
+                            {textos.direccion}
+                        </h2>
+
+                        <p>Calle Martín de los Heros, 40</p>
+
+                        <p className="text-texto/70">
+                            {textos.pais}
+                        </p>
+
+                    </div>
+
+                    <div className="space-y-3">
+
+                        <h2 className="font-titulos text-2xl font-medium text-primario">
+                            {textos.horario}
+                        </h2>
+
+                        <p>{textos.horarioApertura}</p>
+
+                        <p className="text-texto/70">
+                            {textos.domingoCerrado}
+                        </p>
+
+                    </div>
+
+                    <div className="space-y-3">
+
+                        <h2 className="font-titulos text-2xl font-medium text-primario">
+                            {textos.telefono}
+                        </h2>
+
+                        <a
+                            href="tel:+34911276430"
+                            className="inline-block font-medium text-acento hover:underline"
+                        >
+                            911 276 430
+                        </a>
+
+                    </div>
+
+                    <div className="space-y-3">
+
+                        <h2 className="font-titulos text-2xl font-medium text-primario">
+                            Instagram
+                        </h2>
+
+                        <a
+                            href="https://www.instagram.com/elrincon_dejose/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block font-medium text-acento hover:underline"
+                        >
+                            @elrincon_dejose
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold text-primario">
-                        {textos.horario}
-                    </h2>
-                    <p>{textos.horarioApertura}</p>
-                    <p>{textos.domingoCerrado}</p>
-                </div>
+                <div className="aspect-4/3 overflow-hidden">
 
-                <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold text-primario">
-                        {textos.telefono}
-                    </h2>
-                    <a
-                        href="tel:+34911276430"
-                        className="hover:text-primario hover:underline"
-                    >
-                        911 276 430
-                    </a>
-                </div>
+                    <img
+                        src={fotoFachada}
+                        alt={textos.imagenFachada}
+                        className="h-full w-full object-cover"
+                    />
 
-                <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold text-primario">
-                        Instagram
-                    </h2>
-                    <a
-                        href="https://www.instagram.com/elrincon_dejose/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-primario hover:underline"
-                    >
-                        @elrincon_dejose
-                    </a>
                 </div>
 
             </section>
 
-            <section className="w-full space-y-6 border-t border-borde pt-8">
+            <section className="w-full space-y-8 border-t border-borde pt-12">
 
-                <h2 className="text-center text-2xl font-semibold text-primario">
+                <h2 className="text-center font-titulos text-3xl font-medium text-primario">
                     {textos.comoLlegar}
                 </h2>
 
-                <div className="relative h-[300px] w-full md:h-[450px]">
+                <div className="h-[320px] w-full overflow-hidden border-4 border-blue-500 md:h-[450px]">
+
                     <iframe
                         title={textos.tituloMapa}
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.203644577949!2d-3.7178439232092444!3d40.42648937143791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42286f22001ee5%3A0xdbab0bd4e43364da!2sBar%20restaurante%20El%20Rinc%C3%B3n%20de%20Jos%C3%A9%20y%20Paula!5e0!3m2!1ses!2ses!4v1798016631488!5m2!1ses!2ses"
-                        className="absolute inset-0 h-full w-full border-0"
+                        src="https://maps.google.com/maps?q=El%20Rinc%C3%B3n%20de%20Jos%C3%A9%20y%20Paula%2C%20Calle%20Mart%C3%ADn%20de%20los%20Heros%2040%2C%20Madrid&z=17&output=embed"
+                        className="block h-full w-full border-4 border-red-500"
                         allowFullScreen
-                        loading="lazy"
+                        loading="eager"
+                        width="100%"
+                        height="100%"
                         referrerPolicy="strict-origin-when-cross-origin"
                     />
+
                 </div>
 
                 <div className="text-center">
+
                     <a
                         href="https://www.google.com/maps/search/?api=1&query=El+Rincón+de+José+y+Paula+Calle+Martín+de+los+Heros+40+Madrid"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-primario hover:underline"
+                        className="inline-block border border-primario px-8 py-4 font-medium text-primario transition-colors hover:bg-primario hover:text-white"
                     >
                         {textos.abrirMapa}
                     </a>
+
                 </div>
 
             </section>

@@ -1,5 +1,13 @@
-import type { Categoria, Producto, Alergeno, TamanoProducto } from "../types/carta"
+import type {
+    Categoria,
+    Producto,
+    Alergeno,
+    TamanoProducto
+} from "../types/carta"
+
 import type { Idioma } from "../types/idiomas"
+
+// ==================== CATEGORÍAS ====================
 
 export const categoriasMock: Categoria[] = [
     {
@@ -15,18 +23,62 @@ export const categoriasMock: Categoria[] = [
         seccion: "carta"
     },
     {
-        id: "3",
-        nombre: "Vinos blancos",
+        id: "5",
+        nombre: "Pinchos",
         descripcion: null,
-        seccion: "vinos"
+        seccion: "carta"
+    },
+    {
+        id: "6",
+        nombre: "Sándwiches",
+        descripcion: null,
+        seccion: "carta"
+    },
+    {
+        id: "7",
+        nombre: "Platos combinados",
+        descripcion: null,
+        seccion: "carta"
+    },
+    {
+        id: "8",
+        nombre: "Ensaladas",
+        descripcion: null,
+        seccion: "carta"
+    },
+    {
+        id: "9",
+        nombre: "Postres",
+        descripcion: null,
+        seccion: "carta"
     },
     {
         id: "4",
         nombre: "Desayunos",
         descripcion: null,
         seccion: "desayunos"
+    },
+    {
+        id: "3",
+        nombre: "Vinos blancos",
+        descripcion: null,
+        seccion: "vinos"
+    },
+    {
+        id: "10",
+        nombre: "Vinos tintos",
+        descripcion: null,
+        seccion: "vinos"
+    },
+    {
+        id: "11",
+        nombre: "Vinos rosados",
+        descripcion: null,
+        seccion: "vinos"
     }
 ]
+
+// ==================== ALÉRGENOS ====================
 
 export const alergenosMock: Alergeno[] = [
     { id: "1", nombre: "Cereales con gluten" },
@@ -45,74 +97,300 @@ export const alergenosMock: Alergeno[] = [
     { id: "14", nombre: "Moluscos" }
 ]
 
-// Datos simulados para el desarrollo.
-// Los precios y alérgenos deben verificarse antes de publicar la carta real.
+// ==================== PRODUCTOS ====================
+
+// Datos simulados exclusivamente para el desarrollo.
+// Los precios, ingredientes y alérgenos deben verificarse
+// antes de publicar la carta real.
 
 export const productosMock: Producto[] = [
+
+    // Raciones
+
     {
         id: "1",
-        nombre: "Ración de Patatas Bravas",
+        nombre: "Patatas bravas",
         descripcion: "Patatas fritas con salsa brava",
         categoriaId: "1",
         alergenos: [],
         tamanos: [],
         disponible: true,
-        precio: 5.99,
+        precio: 6.50,
         imagen: null
     },
     {
+        id: "5",
+        nombre: "Huevos rotos con jamón",
+        descripcion: "Patatas fritas, huevos y jamón serrano",
+        categoriaId: "1",
+        alergenos: [alergenosMock[2]],
+        tamanos: [],
+        disponible: true,
+        precio: 12.50,
+        imagen: null
+    },
+
+    // Bocadillos
+
+    {
         id: "2",
-        nombre: "Bocadillo de Jamón",
-        descripcion: "Bocadillo con jamón serrano",
+        nombre: "Bocadillo de jamón",
+        descripcion: "Jamón serrano",
         categoriaId: "2",
-        alergenos: [
-            alergenosMock[0],
-            alergenosMock[2]
-        ],
+        alergenos: [alergenosMock[0]],
         tamanos: [
-            { id: "1", nombre: "Pulga", precio: 3.75, precioExtra: 0.50 },
-            { id: "2", nombre: "Montado", precio: 4.50, precioExtra: 0.50 },
-            { id: "3", nombre: "Bocadillo XXL", precio: 5.50, precioExtra: 1 }
+            {
+                id: "1",
+                nombre: "Pulga",
+                precio: 3.75,
+                precioExtra: 0.50
+            },
+            {
+                id: "2",
+                nombre: "Montado",
+                precio: 4.50,
+                precioExtra: 0.50
+            },
+            {
+                id: "3",
+                nombre: "Bocadillo XXL",
+                precio: 5.50,
+                precioExtra: 1
+            }
         ],
         disponible: true,
         precio: 3.75,
         imagen: null
     },
     {
-        id: "3",
-        nombre: "Vino Blanco Verdejo",
-        descripcion: "Vino blanco de la región de Rueda",
-        categoriaId: "3",
-        alergenos: [],
+        id: "6",
+        nombre: "Bocadillo de tortilla",
+        descripcion: "Tortilla de patatas casera",
+        categoriaId: "2",
+        alergenos: [
+            alergenosMock[0],
+            alergenosMock[2]
+        ],
         tamanos: [
-            { id: "4", nombre: "Copa", precio: 3, precioExtra: 0 },
-            { id: "5", nombre: "Botella", precio: 12, precioExtra: 0 }
+            {
+                id: "1",
+                nombre: "Pulga",
+                precio: 3,
+                precioExtra: 0.50
+            },
+            {
+                id: "2",
+                nombre: "Montado",
+                precio: 4,
+                precioExtra: 0.50
+            },
+            {
+                id: "3",
+                nombre: "Bocadillo XXL",
+                precio: 5,
+                precioExtra: 1
+            }
         ],
         disponible: true,
         precio: 3,
         imagen: null
     },
+
+    // Pinchos
+
+    {
+        id: "7",
+        nombre: "Pincho de tortilla",
+        descripcion: "Tortilla de patatas",
+        categoriaId: "5",
+        alergenos: [alergenosMock[2]],
+        tamanos: [],
+        disponible: true,
+        precio: 3.50,
+        imagen: null
+    },
+
+    // Sándwiches
+
+    {
+        id: "8",
+        nombre: "Sándwich mixto",
+        descripcion: "Jamón cocido y queso",
+        categoriaId: "6",
+        alergenos: [
+            alergenosMock[0],
+            alergenosMock[6]
+        ],
+        tamanos: [],
+        disponible: true,
+        precio: 4.50,
+        imagen: null
+    },
+
+    // Platos combinados
+
+    {
+        id: "9",
+        nombre: "Combinado de pollo",
+        descripcion: "Pollo a la plancha, huevo frito, patatas y ensalada",
+        categoriaId: "7",
+        alergenos: [alergenosMock[2]],
+        tamanos: [],
+        disponible: true,
+        precio: 12.50,
+        imagen: null
+    },
+
+    // Ensaladas
+
+    {
+        id: "10",
+        nombre: "Ensalada mixta",
+        descripcion: "Lechuga, tomate, cebolla, atún y huevo",
+        categoriaId: "8",
+        alergenos: [
+            alergenosMock[2],
+            alergenosMock[3]
+        ],
+        tamanos: [],
+        disponible: true,
+        precio: 8.50,
+        imagen: null
+    },
+
+    // Postres
+
+    {
+        id: "11",
+        nombre: "Flan casero",
+        descripcion: "Flan de huevo con caramelo",
+        categoriaId: "9",
+        alergenos: [
+            alergenosMock[2],
+            alergenosMock[6]
+        ],
+        tamanos: [],
+        disponible: true,
+        precio: 4,
+        imagen: null
+    },
+
+    // Desayunos
+
     {
         id: "4",
-        nombre: "Desayuno Completo",
-        descripcion: "Incluye café, tostada y zumo",
+        nombre: "Desayuno completo",
+        descripcion: "Café con leche, tostada y zumo de naranja",
         categoriaId: "4",
-        alergenos: [],
+        alergenos: [
+            alergenosMock[0],
+            alergenosMock[6]
+        ],
         tamanos: [],
         disponible: true,
         precio: 6.50,
         imagen: null
-    }
+    },
 
-    
+    // Vinos blancos
+
+    {
+        id: "3",
+        nombre: "Verdejo",
+        descripcion: "Vino blanco de Rueda",
+        categoriaId: "3",
+        alergenos: [alergenosMock[11]],
+        tamanos: [
+            {
+                id: "4",
+                nombre: "Copa",
+                precio: 3,
+                precioExtra: 0
+            },
+            {
+                id: "5",
+                nombre: "Botella",
+                precio: 12,
+                precioExtra: 0
+            }
+        ],
+        disponible: true,
+        precio: 3,
+        imagen: null
+    },
+
+    // Vinos tintos
+
+    {
+        id: "12",
+        nombre: "Rioja crianza",
+        descripcion: "Vino tinto de Rioja",
+        categoriaId: "10",
+        alergenos: [alergenosMock[11]],
+        tamanos: [
+            {
+                id: "4",
+                nombre: "Copa",
+                precio: 3.50,
+                precioExtra: 0
+            },
+            {
+                id: "5",
+                nombre: "Botella",
+                precio: 15,
+                precioExtra: 0
+            }
+        ],
+        disponible: true,
+        precio: 3.50,
+        imagen: null
+    },
+
+    // Vinos rosados
+
+    {
+        id: "13",
+        nombre: "Rosado de Navarra",
+        descripcion: "Vino rosado afrutado",
+        categoriaId: "11",
+        alergenos: [alergenosMock[11]],
+        tamanos: [
+            {
+                id: "4",
+                nombre: "Copa",
+                precio: 3,
+                precioExtra: 0
+            },
+            {
+                id: "5",
+                nombre: "Botella",
+                precio: 12,
+                precioExtra: 0
+            }
+        ],
+        disponible: true,
+        precio: 3,
+        imagen: null
+    }
 ]
+
+// ==================== TRADUCCIONES DE CATEGORÍAS ====================
 
 const traduccionesCategoriasEn = [
     { categoriaId: "1", nombre: "Sharing plates" },
-    { categoriaId: "2", nombre: "Sandwiches" },
+    { categoriaId: "2", nombre: "Baguette sandwiches" },
     { categoriaId: "3", nombre: "White wines" },
-    { categoriaId: "4", nombre: "Breakfast" }
+    { categoriaId: "4", nombre: "Breakfast" },
+    { categoriaId: "5", nombre: "Small bites" },
+    { categoriaId: "6", nombre: "Sandwiches" },
+    { categoriaId: "7", nombre: "Combination plates" },
+    { categoriaId: "8", nombre: "Salads" },
+    { categoriaId: "9", nombre: "Desserts" },
+    { categoriaId: "10", nombre: "Red wines" },
+    { categoriaId: "11", nombre: "Rosé wines" }
 ]
+
+// ==================== TRADUCCIONES DE PRODUCTOS ====================
 
 const traduccionesProductosEn = [
     {
@@ -122,20 +400,67 @@ const traduccionesProductosEn = [
     },
     {
         productoId: "2",
-        nombre: "Ham sandwich",
-        descripcion: "Sandwich with Serrano ham"
+        nombre: "Serrano ham baguette",
+        descripcion: "Serrano ham"
     },
     {
         productoId: "3",
-        nombre: "Verdejo white wine",
-        descripcion: "White wine from the Rueda region"
+        nombre: "Verdejo",
+        descripcion: "White wine from Rueda"
     },
     {
         productoId: "4",
         nombre: "Full breakfast",
-        descripcion: "Includes coffee, toast and juice"
+        descripcion: "Coffee with milk, toast and orange juice"
+    },
+    {
+        productoId: "5",
+        nombre: "Broken eggs with Serrano ham",
+        descripcion: "Fried potatoes, eggs and Serrano ham"
+    },
+    {
+        productoId: "6",
+        nombre: "Spanish omelette baguette",
+        descripcion: "Homemade potato omelette"
+    },
+    {
+        productoId: "7",
+        nombre: "Spanish omelette portion",
+        descripcion: "Spanish potato omelette"
+    },
+    {
+        productoId: "8",
+        nombre: "Ham and cheese sandwich",
+        descripcion: "Cooked ham and cheese"
+    },
+    {
+        productoId: "9",
+        nombre: "Chicken combination plate",
+        descripcion: "Grilled chicken, fried egg, chips and salad"
+    },
+    {
+        productoId: "10",
+        nombre: "Mixed salad",
+        descripcion: "Lettuce, tomato, onion, tuna and egg"
+    },
+    {
+        productoId: "11",
+        nombre: "Homemade crème caramel",
+        descripcion: "Egg custard with caramel"
+    },
+    {
+        productoId: "12",
+        nombre: "Rioja Crianza",
+        descripcion: "Red wine from Rioja"
+    },
+    {
+        productoId: "13",
+        nombre: "Navarra rosé",
+        descripcion: "Fruity rosé wine"
     }
 ]
+
+// ==================== TRADUCCIONES DE ALÉRGENOS ====================
 
 const traduccionesAlergenosEn = [
     { id: "1", nombre: "Cereals containing gluten" },
@@ -154,10 +479,17 @@ const traduccionesAlergenosEn = [
     { id: "14", nombre: "Molluscs" }
 ]
 
+// ==================== TRADUCCIONES DE TAMAÑOS ====================
+
 const traduccionesTamanosEn = [
+    { id: "1", nombre: "Mini baguette" },
+    { id: "2", nombre: "Small baguette" },
+    { id: "3", nombre: "XXL baguette" },
     { id: "4", nombre: "Glass" },
     { id: "5", nombre: "Bottle" }
 ]
+
+// ==================== FUNCIONES ====================
 
 export function obtenerCategoriasMock(idioma: Idioma): Categoria[] {
     if (idioma === "es") {
@@ -196,31 +528,39 @@ export function obtenerProductosMock(idioma: Idioma): Producto[] {
     })
 }
 
-export function traducirAlergenosMock(alergenos: Alergeno[], idioma: Idioma): Alergeno[]{
-    if(idioma==="es"){
+export function traducirAlergenosMock(
+    alergenos: Alergeno[],
+    idioma: Idioma
+): Alergeno[] {
+
+    if (idioma === "es") {
         return alergenos
     }
 
-    return alergenos.map(alergeno=>{
+    return alergenos.map(alergeno => {
         const traduccion = traduccionesAlergenosEn.find(
-            traduccion => traduccion.id===alergeno.id
+            traduccion => traduccion.id === alergeno.id
         )
 
-        return{
+        return {
             ...alergeno,
             nombre: traduccion?.nombre ?? alergeno.nombre
         }
     })
 }
 
-export function traducirTamanosMock(tamanos:TamanoProducto[],idioma:Idioma):TamanoProducto[]{
-    if(idioma==="es"){
+export function traducirTamanosMock(
+    tamanos: TamanoProducto[],
+    idioma: Idioma
+): TamanoProducto[] {
+
+    if (idioma === "es") {
         return tamanos
     }
 
-    return tamanos.map(tamano=>{
+    return tamanos.map(tamano => {
         const traduccion = traduccionesTamanosEn.find(
-            traduccion => traduccion.id ===tamano.id
+            traduccion => traduccion.id === tamano.id
         )
 
         return {

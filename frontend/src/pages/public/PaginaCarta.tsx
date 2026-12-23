@@ -1,43 +1,132 @@
-import { obtenerCategoriasMock, obtenerProductosMock} from "../../mocks/carta"
+import { obtenerCategoriasMock, obtenerProductosMock } from "../../mocks/carta"
 import ProductoCarta from "../../components/carta/ProductoCarta"
-import { useState }  from "react"
+import { useState, useEffect } from "react"
 import { useIdioma } from "../../hooks/useIdioma"
+import { useLocation } from "react-router-dom"
 
-function PaginaCarta(){
-    const {idioma,textos}=useIdioma()
-    const categorias=obtenerCategoriasMock(idioma)
-    const productos=obtenerProductosMock(idioma)
+function PaginaCarta() {
+    const { idioma, textos } = useIdioma()
+    const { hash } = useLocation()
 
-    const [seccionActiva, setSeccionActiva] = useState<"carta" | "vinos"| "desayunos">("carta")
+    const categorias = obtenerCategoriasMock(idioma)
+    const productos = obtenerProductosMock(idioma)
+
+    const [seccionActiva, setSeccionActiva] = useState<
+        "carta" | "vinos" | "desayunos"
+    >("carta")
+
     const [busqueda, setBusqueda] = useState<string>("")
-    const productosFiltrados = productos.filter( producto => producto.nombre.toLowerCase().includes(busqueda.toLowerCase()) && producto.disponible)
 
-    return(
-        <div className="mx-auto max-w-4xl space-y-8">
-            <h1 className="text-center text-4xl font-semibold text-primario">{textos.nuestraCarta}</h1>
+    const secciones = [
+        { id: "carta", nombre: textos.carta },
+        { id: "desayunos", nombre: textos.desayunos },
+        { id: "vinos", nombre: textos.vinos }
+    ] as const
 
-            <nav className="flex flex-wrap justify-center gap-6 py-4">
-                <button onClick={() => setSeccionActiva("carta")}
-                className={seccionActiva === "carta" ? "border-primario font-semibold text-primario border-b-2 pb-2" : "border-transparent"}>{textos.carta}</button>
-                <button onClick={() => setSeccionActiva("desayunos")}
-                className={seccionActiva === "desayunos" ? "border-primario font-semibold text-primario border-b-2 pb-2" : "border-transparent"}>{textos.desayunos}</button>
-                <button onClick={() => setSeccionActiva("vinos")}
-                className={seccionActiva === "vinos" ? "border-primario font-semibold text-primario border-b-2 pb-2" : "border-transparent"}>{textos.vinos}</button>
+    const productosFiltrados = productos.filter(
+        producto =>
+            producto.disponible &&
+            producto.nombre.toLowerCase().includes(
+                busqueda.trim().toLowerCase()
+            )
+    )
+
+    const categoriasFiltradas = categorias.filter(
+        categoria =>
+            categoria.seccion === seccionActiva &&
+            productosFiltrados.some(
+                producto => producto.categoriaId === categoria.id
+            )
+    )
+
+    useEffect(() => {
+        if (hash) {
+            const elemento = document.getElementById(hash.slice(1))
+
+            elemento?.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            })
+        }
+    }, [hash])
+
+    return (
+        <div className="mx-auto max-w-4xl space-y-12 px-4 py-8 md:py-14">
+
+            <h1 className="text-center font-titulos text-4xl font-medium text-primario md:text-5xl">
+                {textos.nuestraCarta}
+            </h1>
+
+            <nav className="flex justify-center gap-4 border-b border-borde sm:gap-8 md:gap-16">
+
+                {secciones.map(seccion => (
+                    <button
+                        key={seccion.id}
+                        type="button"
+                        onClick={() => {
+                            setSeccionActiva(seccion.id)
+                            setBusqueda("")
+                        }}
+                        aria-pressed={seccionActiva === seccion.id}
+                        className={`border-b-2 px-2 pb-4 text-base transition-colors md:text-lg ${
+                            seccionActiva === seccion.id
+                                ? "border-acento font-semibold text-acento"
+                                : "border-transparent text-texto/70 hover:text-primario"
+                        }`}
+                    >
+                        {seccion.nombre}
+                    </button>
+                ))}
+
             </nav>
 
-            
-            <input type="text" placeholder={textos.buscarProducto} value={busqueda} onChange={(e) => setBusqueda(e.target.value)} className="w-full rounded-md border border-borde px-4 py-2 "/>
-            
+            <input
+                type="search"
+                placeholder={textos.buscarProducto}
+                aria-label={textos.buscarProducto}
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+                className="w-full border border-borde bg-superficie px-5 py-3.5 text-sm outline-none transition-colors placeholder:text-texto/50 focus:border-primario"
+            />
 
-            {categorias.filter((categoria) => categoria.seccion === seccionActiva && productosFiltrados.some(producto=> producto.categoriaId === categoria.id) ).map((categoria) => (
-                <section className="space-y-3" key={categoria.id}>
-                    <h2 className="border-b border-primario pb-2 text-2xl font-semibold text-primario">{categoria.nombre}</h2>
-                    {categoria.descripcion && <p className="text-sm text-texto">{categoria.descripcion}</p>}
-                    {productosFiltrados.filter((producto) => producto.categoriaId === categoria.id).map((producto) => (
-                            <ProductoCarta key={producto.id} producto={producto} />
-                        ))}
+            {categoriasFiltradas.length === 0 && (
+                <p className="py-12 text-center text-texto/70" role="status">
+                    {textos.sinResultados}
+                </p>
+            )}
+
+            {categoriasFiltradas.map(categoria => (
+                <section
+                    id={`categoria-${categoria.id}`}
+                    className="scroll-mt-8 space-y-4"
+                    key={categoria.id}
+                >
+
+                    <h2 className="border-b border-primario pb-3 font-titulos text-2xl font-medium text-primario md:text-3xl">
+                        {categoria.nombre}
+                    </h2>
+
+                    {categoria.descripcion && (
+                        <p className="text-sm text-texto">
+                            {categoria.descripcion}
+                        </p>
+                    )}
+
+                    {productosFiltrados
+                        .filter(
+                            producto => producto.categoriaId === categoria.id
+                        )
+                        .map(producto => (
+                            <ProductoCarta
+                                key={producto.id}
+                                producto={producto}
+                            />
+                        ))
+                    }
+
                 </section>
             ))}
+
         </div>
     )
 }
