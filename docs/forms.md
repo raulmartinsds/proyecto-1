@@ -161,3 +161,137 @@ parte pública de la aplicación.
 
 Posteriormente se conectarán las operaciones con la API REST
 y se realizarán también las validaciones en el servidor.
+
+## Formulario de gestión del menú del día
+
+### Objetivo
+
+Permitir a los administradores crear, editar, guardar y publicar
+el menú del día del restaurante mediante diferentes métodos.
+
+### Métodos de creación
+
+- Creación manual mediante un formulario.
+- Subida directa de una fotografía del menú.
+- Extracción simulada de información mediante inteligencia artificial.
+
+La extracción mediante inteligencia artificial permite comprobar
+el flujo de revisión y edición de los datos antes de publicar.
+El reconocimiento real de imágenes se implementará posteriormente.
+
+### Campos
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Fecha | Fecha automática | Sí |
+| Precio | Número | Para publicar un menú manual |
+| Nombre del plato | Texto | Sí |
+| Nombre en inglés | Texto | No |
+| Tipo de plato | Primero, segundo o postre | Sí |
+| Alérgenos | Selección múltiple | No |
+| Fotografía | Archivo | En los métodos de imagen e IA |
+
+### Gestión del estado
+
+Se utiliza useState para controlar los campos del formulario,
+los platos, los menús, las imágenes y los mensajes de error
+y confirmación.
+
+Los platos se gestionan mediante arrays de objetos.
+
+Se utilizan los métodos map, filter, find y some para modificar,
+eliminar, localizar y validar los elementos.
+
+### Validaciones
+
+- El precio introducido debe ser un número válido y positivo.
+- Los platos sin nombre se descartan al guardar el borrador.
+- Se permite guardar borradores incompletos.
+- Para publicar un menú manual debe existir un precio válido.
+- El menú manual debe contener al menos un primer plato
+  y un segundo plato disponibles.
+- Las imágenes deben tener formato JPG, PNG o WebP.
+- El tamaño máximo de las imágenes es de 5 MB.
+- Se solicita confirmación antes de publicar, retirar
+  una publicación o eliminar un borrador.
+
+### Gestión de imágenes
+
+Se utiliza FileReader para leer los archivos seleccionados
+y generar una vista previa de la fotografía.
+
+Actualmente las imágenes se mantienen en el estado local
+del componente.
+
+El almacenamiento definitivo se implementará posteriormente
+en el backend.
+
+### Estados del menú
+
+El menú del día puede encontrarse en tres estados:
+
+- Sin crear.
+- Borrador.
+- Publicado.
+
+Un menú publicado puede retirarse y volver al estado de borrador.
+
+La publicación requiere una confirmación expresa del administrador.
+
+### Autocompletado de platos
+
+Se ofrecen sugerencias de platos utilizados anteriormente
+a partir de dos caracteres introducidos.
+
+Las sugerencias se filtran según el tipo de plato y se muestran
+hasta cinco coincidencias.
+
+La búsqueda no distingue entre mayúsculas, minúsculas o tildes.
+
+Al seleccionar una sugerencia se recupera el nombre del plato
+y su traducción, si está disponible.
+
+Los platos se recuerdan al guardar el borrador y se almacenan
+mediante localStorage.
+
+Los alérgenos deben revisarse manualmente.
+
+### Historial de menús
+
+El historial se encuentra en una vista independiente
+de la gestión del menú actual.
+
+Se muestran los menús correspondientes a los diez días anteriores,
+ordenados del más reciente al más antiguo.
+
+Actualmente se realiza un filtrado de los datos simulados.
+La conservación y eliminación definitiva de los menús antiguos
+se implementará posteriormente en el backend.
+
+### Experiencia de usuario
+
+- Diseño adaptable a dispositivos móviles.
+- Mensajes de error y confirmación.
+- Desplazamiento automático hacia los mensajes de error
+  mediante useRef, useEffect y scrollIntoView.
+- Vista previa de las fotografías.
+- Edición de borradores existentes.
+- Autocompletado de platos anteriores.
+- Separación entre la gestión del menú actual y el historial.
+
+### Gestión de datos y limitaciones
+
+Actualmente se utilizan datos simulados y estados locales de React.
+
+Los menús creados o modificados no son persistentes y no se
+sincronizan con el panel principal ni con la página pública.
+
+El autocompletado utiliza localStorage como almacenamiento
+provisional en el navegador.
+
+La persistencia de los menús, la publicación real, el historial,
+el almacenamiento de imágenes y la integración de inteligencia
+artificial se implementarán posteriormente mediante el backend.
+
+Las validaciones del frontend deberán complementarse con
+validaciones en el servidor.
