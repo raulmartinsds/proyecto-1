@@ -60,7 +60,9 @@ export const menuDiarioMock: MenuDiario = {
     ]
 }
 
-const traduccionesPlatosEn = [
+export const menusDiariosMock: MenuDiario[]= [menuDiarioMock]
+
+export const traduccionesPlatosEn = [
     { platoId: "2", nombre: "Lentil stew" },
     { platoId: "3", nombre: "Mixed salad" },
     { platoId: "4", nombre: "Spanish stew soup" },
