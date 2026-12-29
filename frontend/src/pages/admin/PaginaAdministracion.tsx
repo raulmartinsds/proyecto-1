@@ -40,9 +40,9 @@ function PaginaAdministracion(){
         ruta: "/admin/categorias"
     },
     {
-        titulo: "Platos",
+        titulo: "Productos",
         descripcion: "Gestiona productos, precios y disponibilidad.",
-        ruta: "/admin/platos"
+        ruta: "/admin/productos"
     }
 ]
 
