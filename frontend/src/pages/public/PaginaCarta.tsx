@@ -18,6 +18,18 @@ function PaginaCarta() {
         [idioma]
     )
 
+    const extrasBocadillos = useMemo(() => {
+        const tamanos = productos
+            .filter(producto => producto.categoriaId === "2")
+            .flatMap(producto => producto.tamanos)
+
+        return tamanos.filter((tamano, indice) =>
+            tamanos.findIndex(elemento =>
+                elemento.id === tamano.id
+            ) === indice
+        )
+    }, [productos])
+
     const [seccionActiva, setSeccionActiva] = useState<
         "carta" | "vinos" | "desayunos"
     >("carta")
@@ -121,6 +133,35 @@ function PaginaCarta() {
                         <p className="text-sm text-texto">
                             {categoria.descripcion}
                         </p>
+                    )}
+
+                    {categoria.id === "2" && extrasBocadillos.length > 0 && (
+                        <div className="space-y-3 bg-superficie p-4">
+
+                            <p className="text-center text-sm font-medium text-primario">
+                                {textos.suplementoIngrediente}
+                            </p>
+
+                            <div className="flex divide-x divide-borde">
+
+                                {extrasBocadillos.map(tamano => (
+                                    <div
+                                        key={tamano.id}
+                                        className="flex flex-1 flex-col items-center gap-1 px-2"
+                                    >
+                                        <span className="text-center text-xs text-texto/70 sm:text-sm">
+                                            {tamano.nombre}
+                                        </span>
+
+                                        <span className="font-medium text-primario">
+                                            +{tamano.precioExtra.toFixed(2)} €
+                                        </span>
+                                    </div>
+                                ))}
+
+                            </div>
+
+                        </div>
                     )}
 
                     {productosFiltrados
