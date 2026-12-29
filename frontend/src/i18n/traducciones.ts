@@ -36,6 +36,7 @@ export const traducciones = {
         vinos: "Vinos",
         buscarProducto: "Buscar producto...",
         alergenos: "Alérgenos",
+        suplementoIngrediente: "Suplemento por ingrediente extra",
 
         // Menú del día
         primerosPlatos: "Primeros platos",
@@ -87,6 +88,8 @@ export const traducciones = {
 
         visitanosInicio: "Come and visit us",
         sinResultados: "No products found.",
+
+        suplementoIngrediente: "Extra charge per additional ingredient",
 
         // Home page
         eslogan: "Homemade food, traditional dishes and a warm welcome.",
