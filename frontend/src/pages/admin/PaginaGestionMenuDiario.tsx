@@ -172,7 +172,7 @@ function PaginaGestionMenuDiario(){
     function agregarPlato(tipo: PlatoMenu["tipo"]){
 
         const nuevoPlato: PlatoMenu = {
-            id: String(Date.now()),
+            id: crypto.randomUUID(),
             nombre: "",
             nombreEn: "",
             tipo,
