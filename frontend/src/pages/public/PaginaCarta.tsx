@@ -1,6 +1,6 @@
 import { obtenerCategoriasMock, obtenerProductosMock } from "../../mocks/carta"
 import ProductoCarta from "../../components/carta/ProductoCarta"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { useIdioma } from "../../hooks/useIdioma"
 import { useLocation } from "react-router-dom"
 
@@ -8,8 +8,15 @@ function PaginaCarta() {
     const { idioma, textos } = useIdioma()
     const { hash } = useLocation()
 
-    const categorias = obtenerCategoriasMock(idioma)
-    const productos = obtenerProductosMock(idioma)
+    const categorias = useMemo(
+        () => obtenerCategoriasMock(idioma),
+        [idioma]
+    )
+
+    const productos = useMemo(
+        () => obtenerProductosMock(idioma),
+        [idioma]
+    )
 
     const [seccionActiva, setSeccionActiva] = useState<
         "carta" | "vinos" | "desayunos"
@@ -23,20 +30,24 @@ function PaginaCarta() {
         { id: "vinos", nombre: textos.vinos }
     ] as const
 
-    const productosFiltrados = productos.filter(
-        producto =>
+    const productosFiltrados = useMemo(() =>
+        productos.filter(producto =>
             producto.disponible &&
             producto.nombre.toLowerCase().includes(
                 busqueda.trim().toLowerCase()
             )
+        ),
+        [productos, busqueda]
     )
 
-    const categoriasFiltradas = categorias.filter(
-        categoria =>
+    const categoriasFiltradas = useMemo(() =>
+        categorias.filter(categoria =>
             categoria.seccion === seccionActiva &&
-            productosFiltrados.some(
-                producto => producto.categoriaId === categoria.id
+            productosFiltrados.some(producto =>
+                producto.categoriaId === categoria.id
             )
+        ),
+        [categorias, seccionActiva, productosFiltrados]
     )
 
     useEffect(() => {
