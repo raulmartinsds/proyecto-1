@@ -24,6 +24,8 @@ Para su posterior implementación se utilizará PostgreSQL mediante Neon.
 | TraduccionAlergeno | Almacenar las traducciones de los alérgenos. |
 | TraduccionPlatoMenu | Almacenar las traducciones de los platos del menú. |
 | Usuario | Gestionar el acceso al panel de administración. |
+| PlatoRecordado | Almacenar sugerencias para el autocompletado de platos. |
+| TraduccionPlatoRecordado | Almacenar las traducciones de los platos recordados. |
 
 ## 3. Relaciones
 
@@ -42,22 +44,57 @@ Para su posterior implementación se utilizará PostgreSQL mediante Neon.
 | Idioma - TraduccionProducto | Tiene | 1:N |
 | Idioma - TraduccionAlergeno | Tiene | 1:N |
 | Idioma - TraduccionPlatoMenu | Tiene | 1:N |
+| PlatoRecordado - TraduccionPlatoRecordado | Tiene | 1:N |
+| Idioma - TraduccionPlatoRecordado | Tiene | 1:N |
 
 La entidad Usuario no tiene relaciones con otras entidades, ya que inicialmente no será necesario registrar qué usuario realiza cada modificación.
 
 ## 4. Diagrama entidad-relación
 
-![Modelo entidad-relación](diagramas/modelo-entidad-relacion.svg)
+```mermaid
+erDiagram
+    CATEGORIA ||--o{ PRODUCTO : contiene
+
+    PRODUCTO ||--o{ PRODUCTO_TAMANO : tiene
+    TAMANO ||--o{ PRODUCTO_TAMANO : define
+
+    PRODUCTO ||--o{ PRODUCTO_ALERGENO : contiene
+    ALERGENO ||--o{ PRODUCTO_ALERGENO : identifica
+
+    MENU_DIARIO ||--o{ PLATO_MENU : incluye
+    PLATO_MENU ||--o{ PLATO_MENU_ALERGENO : contiene
+    ALERGENO ||--o{ PLATO_MENU_ALERGENO : identifica
+
+    CATEGORIA ||--o{ TRADUCCION_CATEGORIA : tiene
+    PRODUCTO ||--o{ TRADUCCION_PRODUCTO : tiene
+    ALERGENO ||--o{ TRADUCCION_ALERGENO : tiene
+    PLATO_MENU ||--o{ TRADUCCION_PLATO_MENU : tiene
+    PLATO_RECORDADO ||--o{ TRADUCCION_PLATO_RECORDADO : tiene
+
+    IDIOMA ||--o{ TRADUCCION_CATEGORIA : define
+    IDIOMA ||--o{ TRADUCCION_PRODUCTO : define
+    IDIOMA ||--o{ TRADUCCION_ALERGENO : define
+    IDIOMA ||--o{ TRADUCCION_PLATO_MENU : define
+    IDIOMA ||--o{ TRADUCCION_PLATO_RECORDADO : define
+
+    USUARIO {
+        uuid id PK
+        varchar nombre
+        varchar email
+        text password_hash
+        varchar rol
+    }
+```
 
 ## 5. Modelo relacional
 
-El modelo entidad-relación se transforma en un modelo relacional compuesto por 15 tablas.
+El modelo entidad-relación se transforma en un modelo relacional compuesto por 17 tablas.
 
 Las relaciones 1:N se representan mediante claves foráneas, mientras que las relaciones N:M requieren tablas intermedias.
 
 ### Carta
 
-- CATEGORIA (id, nombre, descripcion)
+- CATEGORIA (id, nombre, descripcion, seccion)
 - PRODUCTO (id, nombre, descripcion, precio, imagen, disponible, categoria_id)
 - TAMANO (id, nombre, precio_extra)
 - PRODUCTO_TAMANO (producto_id, tamano_id, precio)
@@ -69,9 +106,10 @@ Las relaciones 1:N se representan mediante claves foráneas, mientras que las re
 
 ### Menú diario
 
-- MENU_DIARIO (id, fecha, precio, publicado)
+- MENU_DIARIO (id, fecha, precio, publicado, imagen)
 - PLATO_MENU (id, nombre, disponible, tipo, menu_diario_id)
 - PLATO_MENU_ALERGENO (plato_menu_id, alergeno_id)
+- PLATO_RECORDADO (id, nombre, tipo)
 
 ### Idiomas y traducciones
 
@@ -80,6 +118,7 @@ Las relaciones 1:N se representan mediante claves foráneas, mientras que las re
 - TRADUCCION_PRODUCTO (id, nombre, descripcion, producto_id, idioma_codigo)
 - TRADUCCION_ALERGENO (id, nombre, alergeno_id, idioma_codigo)
 - TRADUCCION_PLATO_MENU (id, nombre, plato_menu_id, idioma_codigo)
+- TRADUCCION_PLATO_RECORDADO (id, nombre, plato_recordado_id, idioma_codigo)
 
 ### Usuarios
 
@@ -131,7 +170,11 @@ Se utilizará ON DELETE CASCADE cuando los registros dependientes no tengan sent
 - Cada menú diario corresponde a una única fecha.
 - Cada plato del menú pertenece a un único menú.
 - Los menús se crean inicialmente sin publicar.
-- No se puede publicar un menú sin primeros y segundos.
+- Los menús estructurados deben contener primeros y segundos disponibles antes de publicarse.
+- Los menús publicados como imagen no requieren introducir manualmente sus platos.
+- Los suplementos por ingrediente extra dependen exclusivamente del tamaño.
+- Los platos recordados son independientes del historial de menús.
+- Está prevista la conservación del historial durante diez días.
 - Los productos y platos pueden marcarse como no disponibles.
 - No pueden existir traducciones duplicadas de una entidad en un mismo idioma.
 - La ausencia de alérgenos registrados no implica que un plato esté libre de alérgenos.
@@ -181,4 +224,6 @@ Se aplicarán los conceptos de bases de datos relacionales estudiados en la prá
 - Consultas mediante JOIN.
 - Consultas parametrizadas.
 
-El esquema definitivo se implementará posteriormente mediante scripts SQL, respetando los requisitos aplicables al proyecto.
+El esquema relacional se encuentra implementado mediante el archivo sql/schema.sql y ha sido verificado en Neon.
+
+Las decisiones de implementación se encuentran documentadas en [Arquitectura de la base de datos](arquitectura-datos.md).
