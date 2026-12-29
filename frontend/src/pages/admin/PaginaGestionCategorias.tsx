@@ -38,7 +38,7 @@ function PaginaGestionCategorias(){
         e.preventDefault()
 
         if(nombre.trim()===""){
-        setError("Intrdouce una categoría válida")
+        setError("Introduce una categoría válida")
         return
         }
 

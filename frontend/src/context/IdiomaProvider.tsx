@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react"
+import { useState, useCallback, useMemo, useEffect } from "react"
 import type { ReactNode } from "react"
 import type { Idioma } from "../types/idiomas"
 import { IdiomaContext } from "./IdiomaContext"
@@ -33,6 +33,10 @@ function IdiomaProvider({children}: PropsIdiomaProvider){
         idioma: idiomaActivo,
         cambiarIdioma
     }), [idiomaActivo, cambiarIdioma])
+
+    useEffect(()=>{
+        document.documentElement.lang = idiomaActivo
+    }, [idiomaActivo])
 
     return (
         <IdiomaContext.Provider value={valorContexto}>
