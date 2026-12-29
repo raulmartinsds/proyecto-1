@@ -8,7 +8,7 @@ function NavegacionAdmin() {
         { ruta: "/admin", nombre: "Inicio" },
         { ruta: "/admin/menu-del-dia", nombre: "Menú del día" },
         { ruta: "/admin/categorias", nombre: "Categorías" },
-        { ruta: "/admin/platos", nombre: "Platos" }
+        { ruta: "/admin/productos", nombre: "Productos" }
     ]
 
     function clasesEnlace({ isActive }: { isActive: boolean }) {

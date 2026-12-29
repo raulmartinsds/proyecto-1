@@ -9,7 +9,7 @@ import LayoutPublico from './layouts/LayoutPublico'
 import LayoutAdmin from './layouts/LayoutAdmin'
 import PaginaInicioAdministracion from './pages/admin/PaginaAdministracion'
 import PaginaGestionCategorias from './pages/admin/PaginaGestionCategorias'
-import PaginaGestionPlatos from './pages/admin/PaginaGestionPlatos'
+import PaginaGestionProductos from './pages/admin/PaginaGestionProductos'
 import PaginaGestionMenuDiario from './pages/admin/PaginaGestionMenuDiario'
 import PaginaLogin from './pages/admin/PaginaLogin'
 
@@ -28,7 +28,7 @@ function App() {
       <Route path="admin" element={<LayoutAdmin/>}>
         <Route index element={<PaginaInicioAdministracion/>}/>
         <Route path="categorias" element={<PaginaGestionCategorias/>}/>
-        <Route path="platos" element={<PaginaGestionPlatos/>}/>
+        <Route path="productos" element={<PaginaGestionProductos/>}/>
         <Route path="menu-del-dia" element={<PaginaGestionMenuDiario/>}/>
       </Route>
 

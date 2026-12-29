@@ -392,7 +392,7 @@ export const traduccionesCategoriasEn = [
 
 // ==================== TRADUCCIONES DE PRODUCTOS ====================
 
-const traduccionesProductosEn = [
+export const traduccionesProductosEn = [
     {
         productoId: "1",
         nombre: "Patatas bravas",

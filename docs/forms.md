@@ -91,3 +91,73 @@ Los cambios no son persistentes y se conectarán posteriormente
 con la API REST.
 
 Las validaciones también deberán implementarse en el backend.
+
+## Formulario de gestión de productos
+
+### Objetivo
+
+Permitir a los administradores gestionar los productos de la carta,
+sus precios, tamaños, alérgenos, traducciones y disponibilidad.
+
+### Campos
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Nombre en español | Texto | Sí |
+| Nombre en inglés | Texto | No |
+| Descripción | Texto | No |
+| Descripción en inglés | Texto | No |
+| Categoría | Selector | Sí |
+| Precio único | Número | Si no tiene tamaños |
+| Tamaños | Selección múltiple | Si tiene tamaños |
+| Precio por tamaño | Número | Si tiene tamaños |
+| Precio extra | Número | No |
+| Alérgenos | Selección múltiple | No |
+| Disponibilidad | Booleano | Sí |
+
+### Gestión del estado
+
+Se utiliza useState para controlar los campos del formulario,
+los productos existentes, el buscador y el filtro por categorías.
+
+El mismo formulario se reutiliza para crear y editar productos.
+
+Se utiliza una interfaz ProductoAdmin que amplía Producto
+con el nombre y la descripción en inglés.
+
+### Validaciones
+
+- El nombre en español no puede estar vacío.
+- La categoría seleccionada debe existir.
+- No se permiten productos duplicados dentro de una categoría.
+- Los precios deben ser números válidos y superiores a cero.
+- Los precios extra no pueden ser negativos.
+- Si el producto tiene tamaños, debe seleccionarse al menos uno.
+- Se solicita confirmación antes de eliminar un producto.
+
+### Gestión de precios y tamaños
+
+Los productos pueden tener un precio único o diferentes tamaños
+con precios independientes.
+
+Cuando existen varios tamaños, se utiliza el precio mínimo
+como precio base del producto.
+
+### Experiencia de usuario
+
+- Buscador de productos.
+- Filtrado por categorías.
+- Mensajes de error y confirmación.
+- Desplazamiento automático al formulario de edición.
+- Modificación de la disponibilidad sin eliminar productos.
+- Diseño adaptable a dispositivos móviles.
+
+### Gestión de datos
+
+Actualmente las operaciones utilizan datos simulados y estados locales.
+
+Los cambios no son persistentes ni se comparten todavía con la
+parte pública de la aplicación.
+
+Posteriormente se conectarán las operaciones con la API REST
+y se realizarán también las validaciones en el servidor.
